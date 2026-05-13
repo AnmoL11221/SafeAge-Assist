@@ -1,0 +1,75 @@
+# ─── Environment & Secrets ───────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ─── Frontend (Next.js) ──────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.turbo/
+frontend/dist/
+
+# ─── Backend (Python) ────────────────────────
+backend/__pycache__/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/**/*.pyo
+backend/.venv/
+backend/venv/
+backend/.pytest_cache/
+backend/htmlcov/
+backend/.coverage
+
+# ─── Agents (Python) ─────────────────────────
+agents/__pycache__/
+agents/**/__pycache__/
+agents/**/*.pyc
+agents/.venv/
+agents/venv/
+
+# ─── Python general ──────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ─── Docker ──────────────────────────────────
+docker-compose.override.yml
+
+# ─── Databases / Volumes (local dev) ─────────
+*.db
+*.sqlite
+*.sqlite3
+postgres_data/
+redis_data/
+qdrant_data/
+minio_data/
+ollama_data/
+prometheus_data/
+grafana_data/
+
+# ─── Logs ────────────────────────────────────
+*.log
+logs/
+
+# ─── OS ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ─── IDE ─────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
