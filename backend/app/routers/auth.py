@@ -9,6 +9,7 @@ from ..database import get_db
 from ..models.user import User
 from ..schemas.user import UserCreate, UserOut, Token, LoginRequest
 from ..config import get_settings
+from ..dependencies import get_current_user
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 settings = get_settings()
@@ -69,6 +70,26 @@ async def login(data: LoginRequest, db: AsyncSession = Depends(get_db)):
 
 
 @router.get("/me", response_model=UserOut)
-async def get_me(db: AsyncSession = Depends(get_db)):
-    # Placeholder — in production use dependency injection with JWT validation
-    raise HTTPException(status_code=401, detail="Not authenticated")
+async def get_me(current_user: User = Depends(get_current_user)):
+    return UserOut.model_validate(current_user)
+
+
+@router.post("/link-patient")
+async def link_patient(
+    patient_id: str,
+    db: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Link a caregiver to a patient they monitor."""
+    from ..models.user import CaregiverPatient
+    import uuid
+    if current_user.role != "caregiver":
+        raise HTTPException(status_code=403, detail="Only caregivers can link patients")
+
+    link = CaregiverPatient(
+        caregiver_id=current_user.id,
+        patient_id=uuid.UUID(patient_id),
+    )
+    db.add(link)
+    await db.commit()
+    return {"success": True, "caregiver_id": str(current_user.id), "patient_id": patient_id}

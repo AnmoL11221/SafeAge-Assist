@@ -7,7 +7,7 @@ import asyncio
 import json
 import logging
 from datetime import datetime
-from typing import TypedDict, Annotated, Literal
+from typing import TypedDict, Annotated, Literal, Optional
 from langgraph.graph import StateGraph, END
 from langchain_core.messages import AIMessage, HumanMessage, BaseMessage
 import operator
@@ -25,7 +25,7 @@ class OrchestratorState(TypedDict):
     user_id: str
     data: dict
     results: list[dict]
-    next_agent: str | None
+    next_agent: Optional[str]
     completed: list[str]
     errors: list[str]
     messages: Annotated[list[BaseMessage], operator.add]

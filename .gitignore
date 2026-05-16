@@ -1,18 +1,26 @@
-# ─── Environment & Secrets ───────────────────
+# ─── Environment & Secrets ───────────────────────────────────────────────────
 .env
 .env.local
 .env.*.local
 *.pem
 *.key
+*.p12
+*.pfx
+secrets/
 
-# ─── Frontend (Next.js) ──────────────────────
+# ─── Frontend (Next.js) ──────────────────────────────────────────────────────
 frontend/node_modules/
 frontend/.next/
 frontend/out/
 frontend/.turbo/
 frontend/dist/
+frontend/.eslintcache
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+frontend/.pnpm-debug.log*
 
-# ─── Backend (Python) ────────────────────────
+# ─── Backend (Python) ────────────────────────────────────────────────────────
 backend/__pycache__/
 backend/**/__pycache__/
 backend/**/*.pyc
@@ -22,36 +30,63 @@ backend/venv/
 backend/.pytest_cache/
 backend/htmlcov/
 backend/.coverage
+backend/.coverage.*
+backend/coverage.xml
+backend/coverage.json
 
-# ─── Agents (Python) ─────────────────────────
+# ─── Agents (Python) ─────────────────────────────────────────────────────────
 agents/__pycache__/
 agents/**/__pycache__/
 agents/**/*.pyc
+agents/**/*.pyo
 agents/.venv/
 agents/venv/
+agents/.pytest_cache/
+agents/htmlcov/
+agents/.coverage
+agents/.coverage.*
 
-# ─── Python general ──────────────────────────
+# ─── Python general ──────────────────────────────────────────────────────────
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+*.pyx.in
 .Python
+*.egg
 *.egg-info/
 dist/
 build/
 .venv/
 venv/
+.virtualenv/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.dmypy.json
+dmypy.json
+*.so
+pip-wheel-metadata/
 
-# ─── Docker ──────────────────────────────────
+# ─── Test artifacts ───────────────────────────────────────────────────────────
+.coverage
+coverage.xml
+coverage.json
+htmlcov/
+*.lcov
+junit.xml
+test-results/
+test-reports/
+
+# ─── Alembic ─────────────────────────────────────────────────────────────────
+# Keep migrations/versions tracked — only ignore local override files
+alembic_local.ini
+
+# ─── Docker ──────────────────────────────────────────────────────────────────
 docker-compose.override.yml
+.dockerignore.local
 
-# ─── Databases / Volumes (local dev) ─────────
-*.db
-*.sqlite
-*.sqlite3
+# ─── Docker volumes (local dev data) ─────────────────────────────────────────
 postgres_data/
 redis_data/
 qdrant_data/
@@ -60,16 +95,49 @@ ollama_data/
 prometheus_data/
 grafana_data/
 
-# ─── Logs ────────────────────────────────────
+# ─── Local databases ─────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ─── Logs ────────────────────────────────────────────────────────────────────
 *.log
+*.log.*
 logs/
+*.out
 
-# ─── OS ──────────────────────────────────────
+# ─── Project notes (personal) ────────────────────────────────────────────────
+PROJECT_OVERVIEW.txt
+
+# ─── OS ──────────────────────────────────────────────────────────────────────
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
+Desktop.ini
 
-# ─── IDE ─────────────────────────────────────
+# ─── IDE & editors ───────────────────────────────────────────────────────────
 .vscode/
 .idea/
 *.swp
 *.swo
+*.swn
+*~
+.project
+.classpath
+.settings/
+*.sublime-workspace
+*.sublime-project
+.cursor/
+
+# ─── Miscellaneous ───────────────────────────────────────────────────────────
+*.bak
+*.tmp
+*.temp
+*.orig
+.cache/
+tmp/
+temp/

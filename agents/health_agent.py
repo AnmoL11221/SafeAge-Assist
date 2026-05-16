@@ -8,8 +8,12 @@ from datetime import datetime
 from typing import TypedDict, Annotated
 from langgraph.graph import StateGraph, END
 from langchain_core.messages import HumanMessage, AIMessage, BaseMessage
-from langchain_ollama import ChatOllama
 import operator
+
+try:
+    from langchain_ollama import ChatOllama
+except ImportError:
+    ChatOllama = None  # type: ignore — optional at test time
 
 
 class HealthState(TypedDict):
@@ -63,7 +67,7 @@ def analyze_vitals(state: HealthState) -> HealthState:
     score = 100.0
     for a in anomalies:
         if "CRITICAL" in a:
-            score -= 35
+            score -= 40
         elif "HIGH" in a:
             score -= 20
         elif "WARNING" in a:
@@ -71,11 +75,11 @@ def analyze_vitals(state: HealthState) -> HealthState:
     score = max(0, min(100, score))
 
     risk = "low"
-    if score < 40:
+    if score < 50:
         risk = "critical"
-    elif score < 60:
+    elif score < 65:
         risk = "high"
-    elif score < 75:
+    elif score < 85:
         risk = "medium"
 
     return {
@@ -93,10 +97,10 @@ def generate_recommendations(state: HealthState) -> HealthState:
     anomalies = state["anomalies"]
 
     recs = []
-    if any("heart_rate" in a.lower() for a in anomalies):
+    if any("heart rate" in a.lower() for a in anomalies):
         recs.append("Rest immediately and avoid physical exertion.")
         recs.append("Sit or lie down and breathe slowly.")
-    if any("spo2" in a.lower() or "oxygen" in a.lower() for a in anomalies):
+    if any("spo" in a.lower() or "oxygen" in a.lower() for a in anomalies):
         recs.append("Ensure good ventilation — open a window if possible.")
         recs.append("Use prescribed oxygen therapy if available.")
     if any("glucose" in a.lower() for a in anomalies):
